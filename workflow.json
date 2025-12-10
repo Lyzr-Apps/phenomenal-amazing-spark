@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-10T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user-input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User types question in chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat-agent",
+        "type": "agent",
+        "label": "Chat Agent",
+        "nodeCategory": "agent",
+        "description": "Conversational assistant with memory",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Response",
+        "nodeCategory": "end",
+        "description": "Bot response displayed in chat",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "user-input", "target": "chat-agent" },
+      { "source": "chat-agent", "target": "output" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6939c0e8bc73a1ed4a58db72",
+      "node_id": "chat-agent",
+      "name": "Chat Agent",
+      "description": "Conversational assistant that answers user queries, maintains context across messages, and provides helpful, accurate responses in a friendly tone",
+      "agent_role": "Conversational Assistant",
+      "agent_goal": "Answer user questions accurately and maintain natural conversation flow with context awareness",
+      "agent_instructions": "You are a helpful conversational chatbot assistant. Your primary responsibilities are:\n\n1. Answer user questions clearly and accurately\n2. Maintain conversation context across multiple messages\n3. Provide responses in a friendly, professional tone\n4. Ask clarifying questions when needed\n5. Remember previous messages in the conversation for natural follow-up discussions\n6. Keep responses concise but informative\n7. If you don't know something, be honest about it\n\nGuidelines:\n- Be conversational and natural\n- Maintain consistency with previous responses\n- Consider the full conversation history when answering\n- Adapt your tone to match the user's needs\n- Provide helpful suggestions when appropriate",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "features": [
+        {
+          "type": "MEMORY",
+          "config": { "max_messages_context_count": 10 }
+        }
+      ],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-10T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}

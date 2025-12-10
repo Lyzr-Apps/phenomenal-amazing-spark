@@ -132,19 +132,19 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="flex flex-col h-screen bg-gradient-to-b from-gray-900 to-gray-950">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
+      <div className="bg-gray-800 border-b border-gray-700 px-6 py-4 shadow-sm">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Knowledge Chat</h1>
-            <p className="text-sm text-gray-600">Ask anything, anytime</p>
+            <h1 className="text-2xl font-bold text-white">Knowledge Chat</h1>
+            <p className="text-sm text-gray-400">Ask anything, anytime</p>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={handleClearChat}
-            className="text-gray-700 hover:text-gray-900 hover:bg-gray-100"
+            className="text-gray-300 hover:text-white hover:bg-gray-700"
           >
             <Trash2 className="w-4 h-4 mr-2" />
             Clear Chat
@@ -181,7 +181,7 @@ export default function HomePage() {
                     className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
                       message.role === 'user'
                         ? 'bg-blue-600 text-white rounded-br-none'
-                        : 'bg-white text-gray-900 border border-gray-200 rounded-bl-none'
+                        : 'bg-gray-800 text-gray-100 border border-gray-700 rounded-bl-none'
                     }`}
                   >
                     <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
@@ -195,20 +195,20 @@ export default function HomePage() {
 
           {loading && (
             <div className="flex justify-start">
-              <div className="bg-white text-gray-900 border border-gray-200 px-4 py-3 rounded-lg rounded-bl-none">
+              <div className="bg-gray-800 text-gray-100 border border-gray-700 px-4 py-3 rounded-lg rounded-bl-none">
                 <div className="flex gap-2 items-center">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
+                    <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" />
                     <span
-                      className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                      className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"
                       style={{ animationDelay: '0.1s' }}
                     />
                     <span
-                      className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                      className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"
                       style={{ animationDelay: '0.2s' }}
                     />
                   </div>
-                  <span className="text-xs text-gray-600 ml-2">Thinking...</span>
+                  <span className="text-xs text-gray-400 ml-2">Thinking...</span>
                 </div>
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function HomePage() {
       </ScrollArea>
 
       {/* Input Section */}
-      <div className="bg-white border-t border-gray-200 px-6 py-4 shadow-lg">
+      <div className="bg-gray-800 border-t border-gray-700 px-6 py-4 shadow-lg">
         <div className="max-w-4xl mx-auto">
           <form onSubmit={handleSendMessage} className="flex gap-3">
             <Input
@@ -228,7 +228,7 @@ export default function HomePage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={loading}
-              className="flex-1 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-gray-900 placeholder-gray-500"
+              className="flex-1 rounded-lg bg-gray-700 border-gray-600 text-white placeholder-gray-500 focus:border-blue-500 focus:ring-blue-500"
             />
             <Button
               type="submit"
